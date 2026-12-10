@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { describe, it } = require('node:test');
-const { createMockDispatch } = require('..');
+const { createMockDispatch } = require('../dist/utils/DispatchMock');
 
 describe('createMockDispatch', () => {
   it('returns the dispatched action and records actions in order', () => {
@@ -18,6 +18,14 @@ describe('createMockDispatch', () => {
     assert.equal(createMockDispatch().getAction('missing'), undefined);
   });
 
+  it('returns an action of the requested type when it is the only action', () => {
+    const mock = createMockDispatch();
+    const action = { type: 'target' };
+    mock.dispatch(action);
+
+    assert.equal(mock.getAction('target'), action);
+  });
+
   it('returns the first action with the requested type', () => {
     const mock = createMockDispatch();
     const action = { type: 'target', data: 'first' };
@@ -29,23 +37,47 @@ describe('createMockDispatch', () => {
     assert.equal(mock.getAction('target'), action);
   });
 
-  it('reports whether an action type was dispatched', () => {
-    const mock = createMockDispatch();
-    assert.equal(mock.isActionTypeDispatched('target'), false);
+  it('returns false for an action type that was not dispatched', () => {
+    assert.equal(createMockDispatch().isActionTypeDispatched('target'), false);
+  });
 
+  it('returns true for a dispatched action type', () => {
+    const mock = createMockDispatch();
     mock.dispatch({ type: 'target' });
+
     assert.equal(mock.isActionTypeDispatched('target'), true);
   });
 
-  it('checks nested data and action type when matching a dispatched action', () => {
-    const mock = createMockDispatch();
-    assert.equal(mock.isActionDispatched({ type: 'target' }), false);
+  it('does not match an action when nothing was dispatched', () => {
+    assert.equal(createMockDispatch().isActionDispatched({ type: 'target' }), false);
+  });
 
+  it('matches separate actions with equal nested data', () => {
+    const mock = createMockDispatch();
     mock.dispatch({ type: 'target', data: { value: 1 } });
 
     assert.equal(mock.isActionDispatched({ type: 'target', data: { value: 1 } }), true);
+  });
+
+  it('does not match actions with different nested data', () => {
+    const mock = createMockDispatch();
+    mock.dispatch({ type: 'target', data: { value: 1 } });
+
     assert.equal(mock.isActionDispatched({ type: 'target', data: { value: 2 } }), false);
     assert.equal(mock.isActionDispatched({ type: 'target', data: { other: 1 } }), false);
+  });
+
+  it('does not match actions with different top-level data', () => {
+    const mock = createMockDispatch();
+    mock.dispatch({ type: 'target', data: 'original' });
+
+    assert.equal(mock.isActionDispatched({ type: 'target', data: 'different' }), false);
+  });
+
+  it('does not match actions with different types', () => {
+    const mock = createMockDispatch();
+    mock.dispatch({ type: 'target', data: { value: 1 } });
+
     assert.equal(mock.isActionDispatched({ type: 'other', data: { value: 1 } }), false);
   });
 });
