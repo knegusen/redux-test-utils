@@ -35,7 +35,7 @@
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
     "build": "npm run clean && tsc",
     "test": "npm run build && node --test",
-    "prepack": "npm run build",
+    "prepare": "tsc",
     "prepublishOnly": "npm audit && npm test"
   },
   "license": "MIT",
