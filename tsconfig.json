@@ -2,7 +2,9 @@
   "compilerOptions": {
     "declaration": true,
     "esModuleInterop": true,
+    "lib": ["ES2015"],
     "module": "commonjs",
+    "noEmitOnError": true,
     "outDir": "./dist",
     "rootDir": "./src",
     "strict": true,
@@ -10,8 +12,5 @@
   },
   "include": [
     "./src/**/*"
-  ],
-  "exclude": [
-    "./src/**/*Spec*"
   ]
 }
