@@ -1,6 +1,8 @@
-# redux-test-utils [![Build Status](https://travis-ci.org/knegusen/redux-test-utils.svg?branch=master)](https://travis-ci.org/knegusen/redux-test-utils)
+# redux-test-utils [![Checks](https://github.com/knegusen/redux-test-utils/actions/workflows/checks.yml/badge.svg?branch=master)](https://github.com/knegusen/redux-test-utils/actions/workflows/checks.yml)
 
 Test utils to simplify testing of containers in redux.
+
+This package supports Redux 4.
 
 ## Install
 
@@ -62,3 +64,17 @@ describe('example', () => {
 });
 
 ```
+
+## Development
+
+Use Node.js 22, 24, or 26 and npm.
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm pack --dry-run
+```
+
+GitHub Actions runs the checks on pull requests, on pushes to `master`, and weekly. Dependabot opens pull requests for dependency and workflow updates.
+
+The build pins TypeScript and the development copy of Redux to reproduce the JavaScript and type declarations from the 1.0.2 release. When changing either version, compare the build output with the latest published package.

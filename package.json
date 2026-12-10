@@ -28,41 +28,17 @@
     "redux": "^4.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.4.5",
-    "@babel/preset-env": "^7.4.5",
-    "@babel/preset-typescript": "^7.6.0",
-    "@types/jest": "^24.0.20",
-    "@typescript-eslint/eslint-plugin": "^2.5.0",
-    "@typescript-eslint/parser": "^2.5.0",
-    "enzyme": "^3.10.0",
-    "eslint": "^6.6.0",
-    "jest": "^24.8.0",
-    "np": "^5.0.3",
-    "prettier": "^1.18.2",
-    "redux": "^4.0.4",
-    "rimraf": "^2.6.3",
-    "typescript": "^3.6.4"
+    "redux": "4.0.4",
+    "typescript": "3.9.7"
   },
   "scripts": {
-    "clean": "rimraf dist",
-    "build-js": "yarn clean && babel src --out-dir dist --ignore **/__tests__/**",
-    "build": "yarn clean && yarn tsc",
-    "prepublish": "yarn build",
-    "lint": "eslint './src/**/*.ts*'",
-    "lint-fix": "eslint './src/**/*.ts*' --fix",
-    "test": "yarn lint && jest"
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc",
+    "test": "npm run build && node --test",
+    "prepare": "tsc",
+    "prepublishOnly": "npm audit && npm test"
   },
-  "licenses": [
-    {
-      "type": "MIT"
-    }
-  ],
-  "babel": {
-    "presets": [
-      "@babel/preset-env",
-      "@babel/preset-typescript"
-    ]
-  },
+  "license": "MIT",
   "prettier": {
     "printWidth": 100,
     "singleQuote": true,
